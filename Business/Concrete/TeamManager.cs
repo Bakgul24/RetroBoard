@@ -26,6 +26,16 @@ namespace Business.Concrete
             return new SuccessResult(Messages.TeamDeleted);
         }
 
+        public IResult DeleteByTeamId(Guid teamId)
+        {
+            var team = _teamDal.Get(t => t.Id == teamId);
+            if (team == null)
+                return new ErrorResult("Takım bulunamadı");
+
+            _teamDal.Delete(team);
+            return new SuccessResult("Takım silindi");
+        }
+
         public IDataResult<List<Team>> GetAll()
         {
             var listOfTeam = _teamDal.GetAll();

@@ -10,5 +10,6 @@ namespace Business.Abstract
         IResult Add(RetroCategory retroCategory);
         IResult Update(RetroCategory retroCategory);
         IResult Delete(RetroCategory retroCategory);
+        IDataResult<List<RetroCategory>> GetCategoryIdsByRetroId(Guid retroId);
     }
 }

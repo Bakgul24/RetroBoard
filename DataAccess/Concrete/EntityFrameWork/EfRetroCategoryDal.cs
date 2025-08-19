@@ -6,5 +6,5 @@ namespace DataAccess.Concrete.EntityFrameWork
 {
     public class EfRetroCategoryDal : EfEntityRepositoryBase<RetroCategory, SupabaseContext>, IRetroCategoryDal
     {
-    }
+    } 
 }

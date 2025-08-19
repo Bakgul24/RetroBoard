@@ -10,7 +10,7 @@ namespace DataAccess.Concrete.EntityFrameWork
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder.UseNpgsql(
-                    "Host=aws-1-eu-west-2.pooler.supabase.com;Port=6543;Database=postgres;Username=postgres.gdvhitzjbqhluycsozpx;Password=Rgaytk1907.;SSL Mode=Require;Trust Server Certificate=true"
+                    "Host=aws-1-eu-west-2.pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.gdvhitzjbqhluycsozpx;Password=Rgaytk1907."
                 );
             }
         }

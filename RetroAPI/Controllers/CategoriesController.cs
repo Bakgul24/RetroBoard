@@ -19,8 +19,10 @@ namespace RetroAPI.Controllers
         public IActionResult GetAll()
         {
             var result = _categoryService.GetAll();
+
             if (result.Success)
                 return Ok(result);
+
             return BadRequest(result);
         }
 
@@ -50,8 +52,10 @@ namespace RetroAPI.Controllers
         public IActionResult Put(Category category)
         {
             var result = _categoryService.Update(category);
+
             if (result.Success)
                 return Ok(result);
+
             return BadRequest(result);
         }
 
@@ -59,8 +63,10 @@ namespace RetroAPI.Controllers
         public IActionResult Delete(Category category)
         {
             var result = _categoryService.Delete(category);
+
             if (result.Success)
                 return Ok(result);
+
             return BadRequest(result);
         }
     }

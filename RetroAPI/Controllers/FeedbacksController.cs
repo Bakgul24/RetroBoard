@@ -26,21 +26,11 @@ namespace RetroAPI.Controllers
 
             return BadRequest(result);
         }
-        [HttpGet("category/{categoryId}/feedback")]
-        public IActionResult GetFeedbackByCategoryId(Guid categoryId)
-        {
-            var result = _feedbackService.GetFeedbackByCategoryId(categoryId);
-
-            if (result.Success)
-                return Ok(result);
-
-            return BadRequest(result);
-        }
 
         [HttpPatch("feedback/{id}/delete-status")]
-        public IActionResult SetFeedbackDeletionStatus(Feedback feedback)
+        public IActionResult SetFeedbackDeletionStatus(Feedback feedback, bool status)
         {
-            var result = _feedbackService.SetFeedbackDeletionStatus(feedback);
+            var result = _feedbackService.SetFeedbackDeletionStatus(feedback, status);
 
             if (result.Success)
                 return Ok(result);
@@ -63,8 +53,32 @@ namespace RetroAPI.Controllers
         public IActionResult Add(Feedback feedback)
         {
             var result = _feedbackService.Add(feedback);
+
             if (result.Success)
                 return Ok(result);
+
+            return BadRequest(result);
+        }
+
+        [HttpGet("get/{categoryId}/{retroId}")]
+        public IActionResult GetFeedbackById(Guid categoryId, Guid retroId)
+        {
+            var result = _feedbackService.GetFeedbackById(categoryId, retroId);
+
+            if (result.Success)
+                return Ok(result);
+
+            return BadRequest(result);
+        }
+
+        [HttpDelete("delete/{feedbackId}")]
+        public IActionResult Delete(Guid feedbackId)
+        {
+            var result = _feedbackService.Delete(feedbackId);
+
+            if (result.Success)
+                return Ok(result);
+
             return BadRequest(result);
         }
     }

@@ -2,6 +2,7 @@
 using Business.Constants;
 using Core.Utilities.Results;
 using DataAccess.Abstract;
+using DataAccess.Concrete.EntityFrameWork;
 using Entity.Concrete;
 
 namespace Business.Concrete
@@ -19,9 +20,10 @@ namespace Business.Concrete
             return new SuccessResult(Messages.FeedbackAdded);
         }
 
-        public IResult Delete(Feedback feedback)
+        public IResult Delete(Guid feedbackId)
         {
-            _feedbackDal.Delete(feedback);
+            var result = _feedbackDal.Get(f => f.Id == feedbackId);
+            _feedbackDal.Delete(result);
             return new SuccessResult(Messages.FeedbackDeleted);
         }
 
@@ -35,13 +37,11 @@ namespace Business.Concrete
             return new SuccessDataResult<List<Feedback>>(result, Messages.FeedbackListed);
         }
 
-        public IDataResult<Feedback> GetFeedbackByCategoryId(Guid categoryId)
+        public IDataResult<Feedback> GetFeedbackById(Guid categoryId, Guid retroId)
         {
-            var result = _feedbackDal.Get(f => f.CategoryId == categoryId);
-
+            var result = _feedbackDal.Get(f => f.CategoryId == categoryId && f.RetroId == retroId && !f.IsDeleted);
             if (result == null)
                 return new ErrorDataResult<Feedback>(result, Messages.FeedbackNotFound);
-
             return new SuccessDataResult<Feedback>(result, Messages.FeedbackListed);
         }
 
@@ -51,9 +51,9 @@ namespace Business.Concrete
             return new SuccessResult(Messages.FeedbackUpdated);
         }
 
-        public IResult SetFeedbackDeletionStatus(Feedback feedback)
+        public IResult SetFeedbackDeletionStatus(Feedback feedback, bool status)
         {
-            feedback.IsDeleted = true;
+            feedback.IsDeleted = status;
             _feedbackDal.Update(feedback);
             return new SuccessResult(Messages.FeedbackDeleted);
         }

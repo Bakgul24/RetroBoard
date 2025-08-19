@@ -8,6 +8,7 @@ namespace Business.Abstract
     {
         IDataResult<RetroSetting> GetRetroSettingByRetroId(Guid retroId);
         IResult Add(RetroSetting retroSetting);
+        IResult AddMultiple(List<RetroSetting> retroSettings);
         IResult Update(RetroSetting retroSetting);
         IResult Delete(RetroSetting retroSetting);
     }

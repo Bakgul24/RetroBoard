@@ -43,8 +43,21 @@ namespace RetroAPI.Controllers
         public IActionResult Delete(Team team)
         {
             var result = _teamService.Delete(team);
+
             if (result.Success)
                 return Ok(result);
+
+            return BadRequest(result);
+        }
+
+        [HttpDelete("delete/{teamId}")]
+        public IActionResult DeleteByTeamId(Guid teamId)
+        {
+            var result = _teamService.DeleteByTeamId(teamId);
+
+            if (result.Success)
+                return Ok(result);
+
             return BadRequest(result);
         }
     }

@@ -33,7 +33,7 @@ namespace RetroAPI
             {
                 options.AddPolicy("AllowLocalhost", policy =>
                 {
-                    policy.WithOrigins("http://localhost:4200")  // Geliþtirme ortamýndaki Angular/Frontend URL
+                    policy.WithOrigins("http://localhost:4200") 
                           .AllowAnyHeader()
                           .AllowAnyMethod();
                 });

@@ -14,6 +14,7 @@ namespace Business.Concrete
         {
             _retroCategoryDal = retroCategory;
         }
+
         public IResult Add(RetroCategory retroCategory)
         {
             _retroCategoryDal.Add(retroCategory);
@@ -36,6 +37,19 @@ namespace Business.Concrete
             return new SuccessDataResult<RetroCategory>(result, Messages.RetroCategoryListed);
         }
 
+        public IDataResult<List<RetroCategory>> GetCategoryIdsByRetroId(Guid retroId)
+        {
+            var result = _retroCategoryDal.GetEntitiesWithIncludes(
+                rc => rc.RetroId == retroId,
+                rc => rc.Category
+            )
+            .ToList();
+            
+            if (result == null)
+                return new ErrorDataResult<List<RetroCategory>>(result, Messages.RetroCategoryNotFound);
+
+            return new SuccessDataResult<List<RetroCategory>>(result, Messages.RetroCategoryListed);
+        }
 
         public IResult Update(RetroCategory retroCategory)
         {

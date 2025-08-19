@@ -9,5 +9,6 @@ namespace Business.Abstract
         IResult Add(Team team);
         IResult Update(Team team);
         IResult Delete(Team team);
+        IResult DeleteByTeamId(Guid teamId);
     }
 }

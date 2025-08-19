@@ -1,6 +1,7 @@
 ﻿
 using Core.Utilities.Results;
 using Entity.Concrete;
+using Entity.DTOs;
 
 namespace Business.Abstract
 {
@@ -10,5 +11,7 @@ namespace Business.Abstract
         IResult Add(Retro retro);
         IResult Update(Retro retro);
         IResult Delete(Retro retro);
+        IResult DeleteByRetroId(Guid retroId);
+        IResult AddRetroWithSettings(RetroWithSettingDto retroWithSetting);
     }
 }

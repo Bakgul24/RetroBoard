@@ -10,20 +10,20 @@ namespace Business.DependencyResolvers.Autofac
     {
         protected override void Load(ContainerBuilder builder)
         {
-            builder.RegisterType<TeamManager>().As<ITeamService>().SingleInstance();
-            builder.RegisterType<EfTeamDal>().As<ITeamDal>().SingleInstance();
-            builder.RegisterType<CategoryManager>().As<ICategoryService>().SingleInstance();
-            builder.RegisterType<EfCategoryDal>().As<ICategoryDal>().SingleInstance();
-            builder.RegisterType<RetroManager>().As<IRetroService>().SingleInstance();
-            builder.RegisterType<EfRetroDal>().As<IRetroDal>().SingleInstance();
-            builder.RegisterType<RetroSettingManager>().As<IRetroSettingService>().SingleInstance();
-            builder.RegisterType<EfRetroSettingDal>().As<IRetroSettingDal>().SingleInstance();
-            builder.RegisterType<RetroCategoryManager>().As<IRetroCategoryService>().SingleInstance();
-            builder.RegisterType<EfRetroCategoryDal>().As<IRetroCategoryDal>().SingleInstance();
-            builder.RegisterType<FeedbackManager>().As<IFeedbackService>().SingleInstance();
-            builder.RegisterType<EfFeedbackDal>().As<IFeedbackDal>().SingleInstance();
-            builder.RegisterType<CommentManager>().As<ICommentService>().SingleInstance();
-            builder.RegisterType<EfCommentDal>().As<ICommentDal>().SingleInstance();
+            builder.RegisterType<TeamManager>().As<ITeamService>().InstancePerLifetimeScope();
+            builder.RegisterType<EfTeamDal>().As<ITeamDal>().InstancePerLifetimeScope();
+            builder.RegisterType<CategoryManager>().As<ICategoryService>().InstancePerLifetimeScope();
+            builder.RegisterType<EfCategoryDal>().As<ICategoryDal>().InstancePerLifetimeScope();
+            builder.RegisterType<RetroManager>().As<IRetroService>().InstancePerLifetimeScope();
+            builder.RegisterType<EfRetroDal>().As<IRetroDal>().InstancePerLifetimeScope();
+            builder.RegisterType<RetroSettingManager>().As<IRetroSettingService>().InstancePerLifetimeScope();
+            builder.RegisterType<EfRetroSettingDal>().As<IRetroSettingDal>().InstancePerLifetimeScope();
+            builder.RegisterType<RetroCategoryManager>().As<IRetroCategoryService>().InstancePerLifetimeScope();
+            builder.RegisterType<EfRetroCategoryDal>().As<IRetroCategoryDal>().InstancePerLifetimeScope();
+            builder.RegisterType<FeedbackManager>().As<IFeedbackService>().InstancePerLifetimeScope();
+            builder.RegisterType<EfFeedbackDal>().As<IFeedbackDal>().InstancePerLifetimeScope();
+            builder.RegisterType<CommentManager>().As<ICommentService>().InstancePerLifetimeScope();
+            builder.RegisterType<EfCommentDal>().As<ICommentDal>().InstancePerLifetimeScope();
         }
     }
 }

@@ -31,8 +31,10 @@ namespace RetroAPI.Controllers
         public IActionResult Post(RetroSetting retroSetting)
         {
             var result = _retroSettingService.Add(retroSetting);
+
             if (result.Success)
                 return Ok(result);
+
             return BadRequest(result);
         }
 

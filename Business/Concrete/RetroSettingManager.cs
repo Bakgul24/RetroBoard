@@ -20,6 +20,12 @@ namespace Business.Concrete
             return new SuccessResult(Messages.RetroSettingAdded);
         }
 
+        public IResult AddMultiple(List<RetroSetting> retroSettings)
+        {
+            _retroSettingDal.AddMultiple(retroSettings);
+            return new SuccessResult(Messages.RetroSettingAdded);
+        }
+
         public IResult Delete(RetroSetting retroSetting)
         {
             _retroSettingDal.Delete(retroSetting);

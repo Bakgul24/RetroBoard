@@ -18,5 +18,7 @@ namespace Entity.Concrete
 
         [Column("created_at")]
         public DateTimeOffset CreatedAt { get; set; }
+
+        public virtual Category Category { get; set; }
     }
 }
